@@ -1,0 +1,19 @@
+models:
+  - name: stg_stripe__payments
+    description: Contains stripe payment data; the grain is one row per payment per order.
+    columns:
+      - name: payment_id
+        description: Primary key; unique identifier for the payment.
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: ID of the order.
+      - name: payment_method
+        description: Method used for payment.
+      - name: payment_status
+        description: Status of the payment.
+      - name: amount_dollars
+        description: Payment amount in dollars.
+      - name: created_at
+        description: Date the payment was created.
