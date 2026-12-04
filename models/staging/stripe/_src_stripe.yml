@@ -1,0 +1,12 @@
+sources:
+  - name: stripe
+    database: raw
+    tables:
+      - name: payment
+        config:
+          freshness:
+            loaded_at_field: _batched_at
+            warn_after:
+              count: 12
+              period: hour
+            error_after: null
