@@ -20,10 +20,10 @@ customer_payments as (
 
     select 
         orders.customer_id, 
-        sum(case when payments.payment_status = 'success' then payments.amount end) as customer_payment_amount
+        sum(case when payments.payment_status = 'success' then payments.amount_dollars end) as customer_payment_amount
     from orders 
     left join payments 
-        on orders.order_id = payments.orderid 
+        on orders.order_id = payments.order_id 
     group by orders.customer_id
 
 ),
